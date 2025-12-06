@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <title>Notification Clicker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f6ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 10px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background: #3558c7;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>🔔 Notification Clicker</h2>
+
+        <button id="enable">Enable Notifications</button>
+        <button id="notify">Send Notification</button>
+    </div>
+
+    <script>
+        const enableBtn = document.getElementById("enable");
+        const notifyBtn = document.getElementById("notify");
+
+        enableBtn.addEventListener("click", function() {
+            Notification.requestPermission(function(permission) {
+                if (permission == "granted") {
+                    alert("Notifications enabled!");
+                } else {
+                    alert("Please allow notifications to use this feature.");
+                }
+            });
+        });
+
+        notifyBtn.addEventListener("click", function() {
+            if (Notification.permission == "granted") {
+                new Notification("👋 Hey there!");
+            } else {
+                alert("Click 'Enable Notifications' first!");
+            }
+        });
+    </script>
+</body>
+</html>
